@@ -1,0 +1,9 @@
+export const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+export const LOGIN_URL = `${BACKEND_URL}/auth/login`;
+export const REGISTER_URL = `${BACKEND_URL}/auth/register`;
+export const ORDERS_URL = `${BACKEND_URL}/api/orders/`;
+export const PLANTS_URL = `${BACKEND_URL}/api/plants`;
+export const ANIMALS_URL = `${BACKEND_URL}/api/animals`;
+export const DECORS_URL = `${BACKEND_URL}/api/decorations`;
+export const PROFILE_URL = `${BACKEND_URL}/api/users`;
+export const PURCHASE_URL = `${BACKEND_URL}/api/purchase/`;

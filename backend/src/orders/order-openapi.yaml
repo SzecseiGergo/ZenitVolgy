@@ -1,0 +1,183 @@
+paths:
+  /api/orders/{productsId}:
+    delete:
+      summary: 'Delete one pending order'
+      tags:
+        - api/orders
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Deleted successfully
+        500:
+          description: Response error object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Unknown error happend
+  /api/orders/:
+    patch:
+      summary: 'set more products status from pending to deleted'
+      tags:
+        - api/orders
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Deleted successfully
+        500:
+          description: Response error object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Unknown error happend'
+  /api/orders/{UserId}:
+    patch:
+      summary: 'add ordered item to purchase collection and set status from pending to paid in orders collection'
+      tags:
+        - api/orders
+      responses:
+        200:
+          description: 'an array witch contains purchase objects'
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    _id:
+                      type: string
+                      example: 62add26c7fd7f64a0c01dbdf
+                    status:
+                      type: string
+                      example: active
+                    paidDate:
+                      type: string
+                      example: 2022-06-18T13:26:04.223Z
+        500:
+          description: Response error object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Unknown error happend'
+  /api/orders/{userID}:
+    post:
+      summary: 'Add item to orders collection(to cart)'
+      security:
+        - bearerAuth: [ ]
+      tags:
+        - api/orders
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: 62ac6365c40dc02446307ffd
+                  status:
+                    type: string
+                    exapmle: pending
+                  orderDate:
+                    type: string
+                    exaple: 2022-06-17T11:20:05.198Z
+                  productId:
+                    type: string
+                    example: 6257326ca4457e2db2e75620
+        401:
+          description: 'Unauthorized error object'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/unauthorizedSchema'
+  /api/orders/{userId}:
+    get:
+      summary: 'send all order which has pending status'
+      security:
+        - bearerAuth: [ ]
+      tags:
+        - api/orders
+      responses:
+        200:
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  orders:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                          example: 62ac37482f570fb9a53e5c51
+                        status:
+                          type: string
+                          exapmle: pending
+                        name:
+                          type: string
+                          exaple: Papagájvirág
+                        schema:
+                          type: string
+                          example: PlantSchema
+                        price:
+                          type: number
+                          example: 1990
+                        userId:
+                          type: string
+                          example: 62a73538d83a8734fabdd75e
+                        productId:
+                          type: string
+                          example: 6257326ca4457e2db2e75610
+                        orderDate:
+                          type: string
+                          example: 2022-06-17T08:11:57.044Z
+                        __v:
+                          type: number
+                          exampe: 0
+        401:
+          description: 'Unauthorized error object'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/unauthorizedSchema'
+
+
+components:
+  schemas:
+    unauthorizedSchema:
+      type: object
+      properties:
+        message:
+          type: string
+          example: 'Missing token.'

@@ -1,0 +1,160 @@
+paths:
+  /api/plants:
+    get:
+      summary: 'Get all plants data'
+      tags:
+        - api/plants
+      responses:
+        200:
+          description: 'Object which contains array of plants'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/plantData'
+        500:
+          description: 'Response error object'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 'Unknown error happened'
+  /api/plants/{plantId}:
+    get:
+      summary: 'Get one plant data'
+      tags:
+        - api/plants
+      responses:
+        200:
+          description: 'Object which contains one plant data'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/onePlantData'
+        500:
+          description: 'Response error object'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 'Unknown error happened'
+components:
+  schemas:
+    plantData:
+      type: object
+      properties:
+        plants:
+          type: array
+          items:
+            type: object
+            properties:
+              imgUrl:
+                type: string
+                example: https://res.cloudinary.com/szecseigergo/image/upload/v1655025793/Alternanthera_reineckii_goggbw.jpg
+              hungarianName:
+                type: string
+                example: Papagájvirág
+              latinName:
+                type: string
+                example: Alternanthera reineckii
+              maxHeight:
+                type: number
+                example: 40
+              origin:
+                type: string
+                example: Dél-Amerika trópusi vidéke.
+              naturalHabitat:
+                type: string
+                example: Mocsarak.
+              lighting:
+                type: string
+                example: Intenzív.
+              temperature:
+                type: string
+                example: 24 - 26
+              ph:
+                type: string
+                example: 6,5 - 7,5
+              waterHardness:
+                type: string
+                example: 3,4 - 5,6
+              description:
+                type: string
+                example: Lándzsa alakú levelei szórt állásúak, azaz hol egyik, hol másik oldalról fogják körbe a vízinövény szárát. Minél erősebb fényt kapnak, annál jobban érvényesül leveleiken a vörös vagy a lila szín.
+              placement:
+                type: string
+                example: háttérnövény
+              price:
+                type: number
+                example: 1990
+            required:
+              - latinName
+              - description
+              - placement
+              - price
+              - maxHeight
+              - origin
+              - naturalHabitat
+              - lighting
+              - temperature
+              - ph
+              - waterHardness
+    onePlantData:
+      type: object
+      properties:
+        imgUrl:
+          type: string
+          example: https://res.cloudinary.com/szecseigergo/image/upload/v1655025793/Alternanthera_reineckii_goggbw.jpg
+        hungarianName:
+          type: string
+          example: Papagájvirág
+        latinName:
+          type: string
+          example: Alternanthera reineckii
+        maxHeight:
+          type: number
+          example: 40
+        origin:
+          type: string
+          example: Dél-Amerika trópusi vidéke.
+        naturalHabitat:
+          type: string
+          example: Mocsarak.
+        lighting:
+          type: string
+          example: Intenzív.
+        temperature:
+          type: string
+          example: 24 - 26
+        ph:
+          type: string
+          example: 6,5 - 7,5
+        waterHardness:
+          type: string
+          example: 3,4 - 5,6
+        description:
+          type: string
+          example: Lándzsa alakú levelei szórt állásúak, azaz hol egyik, hol másik oldalról fogják körbe a vízinövény szárát. Minél erősebb fényt kapnak, annál jobban érvényesül leveleiken a vörös vagy a lila szín.
+        placement:
+          type: string
+          example: háttérnövény
+        price:
+          type: number
+          example: 1990
+      required:
+        - latinName
+        - description
+        - placement
+        - price
+        - maxHeight
+        - origin
+        - naturalHabitat
+        - lighting
+        - temperature
+        - ph
+        - waterHardness

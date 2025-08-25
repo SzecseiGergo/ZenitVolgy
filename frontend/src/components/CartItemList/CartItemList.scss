@@ -1,0 +1,24 @@
+@import "~bootstrap/scss/functions";
+@import "~bootstrap/scss/variables";
+
+.w-70px {
+  width: 70px;
+}
+$item-border-length: 70%;
+.item-border {
+  position: relative;
+
+  &::after {
+    content: "";
+    bottom: 0;
+    left: calc((100% - #{$item-border-length} )/ 2);
+    position: absolute;
+    width: $item-border-length;
+    height: 2px;
+    background: $gray-300;
+  }
+}
+
+.item-height{
+  height: 70px;
+}

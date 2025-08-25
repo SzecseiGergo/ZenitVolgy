@@ -1,0 +1,127 @@
+paths:
+  /auth/register:
+    post:
+      summary: 'Register a user'
+      tags:
+        - auth
+      requestBody:
+        $ref: '#/components/requestBody/UserBody'
+      responses:
+        200:
+          description: 'response user object'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/resUser'
+        400:
+          description: 'response error object'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 'Email is required.'
+  /auth/login:
+    post:
+      summary: 'Login a user'
+      tags:
+        - auth
+      requestBody:
+        $ref: '#/components/requestBody/LoginUserBody'
+      responses:
+        200:
+          description: 'response JWT token'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+        401:
+          description: 'response error object'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 'All fields are required.'
+        500:
+          description: 'response server error'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 'Server error.'
+components:
+  schemas:
+    registrationUser:
+      type: object
+      properties:
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+          max: 254
+        password:
+          type: string
+          format: password
+          min: 8
+          max: 60
+      required:
+        - firstName
+        - lastName
+        - email
+        - password
+    resUser:
+      type: object
+      properties:
+        user:
+          type: object
+          properties:
+            firstName:
+              type: string
+              example: John
+            lastName:
+              type: string
+              example: Doe
+            email:
+              type: string
+              example: jhon.doe@gmail.com
+            id:
+              type: string
+              example: 6257326ca4457e2db2e75614
+    loginUser:
+      type: object
+      properties:
+        email:
+          type: string
+          example: example@example.com
+        password:
+          type: string
+          example: TejpqgCE4y
+  requestBody:
+    UserBody:
+      description: JSON object which containing registration user schema
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/registrationUser'
+    LoginUserBody:
+      description: JSON object which containing login user schema
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/loginUser'

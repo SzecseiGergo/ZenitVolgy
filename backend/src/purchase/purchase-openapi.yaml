@@ -1,0 +1,61 @@
+paths:
+  /api/purchase/{userId}:
+    get:
+      summary: Get all purchase data
+      tags:
+        - api/purchase
+      responses:
+        '200':
+          description: Array which contains purchase objects
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/purchaseData'
+        '500':
+          description: Response error object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Unknown error happened
+components:
+  schemas:
+    purchaseData:
+      type: array
+      items:
+        type: object
+        properties:
+          paidDate:
+            type: string
+            example: 2022-06-18T11:56:09.310Z
+          products:
+            type: object
+            properties:
+              name:
+                type: string
+                example: Nyugat-afrikai vízilándzsa
+              quantity:
+                type: number
+                example: 1
+              _id:
+                type: string
+                example: 62adbd59057531ce18cc0704
+          purchaseDate:
+            type: string
+            example: 2022-06-18T11:56:09.321Z
+          status:
+            type: string
+            example: active
+          userId:
+            type: string
+            example: 62a73538d83a8734fabdd75e
+          __v:
+            type: number
+            example: 0
+          -id:
+            type: string
+            example: 62adbd59057531ce18cc0703
+
