@@ -1,4 +1,4 @@
-import userService from './user-service';
+import userService from './user-service.js';
 
 const userController = {
   async get(req, res, next) {

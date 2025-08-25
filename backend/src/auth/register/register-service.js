@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
-import isEmail from 'validator/lib/isEmail';
-import User from '../../user/user-model';
-import logger from '../../logger';
-import HttpError from '../../utils/HttpError';
+import isEmail from 'validator/lib/isEmail.js';
+import User from '../../user/user-model.js';
+import logger from '../../logger.js';
+import HttpError from '../../utils/HttpError.js';
 
 export default class RegisterService {
   static async addUser(userData) {

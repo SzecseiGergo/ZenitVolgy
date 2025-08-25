@@ -1,23 +1,10 @@
-import packageJson from '../package.json';
 
 const config = {
-  port: process.env.PORT,
+  port: process.env.PORT || 8080,
   db: {
-    uri: process.env.DB_URI,
+    uri: process.env.DB_URI || 'mongodb+srv://szecseigergodominik:GErgo19920315.@zenitvolgy.fqisdzw.mongodb.net/?retryWrites=true&w=majority&appName=ZenitVolgy',
   },
-  jwtSecret: process.env.JWT_SECRET,
-};
-
-export const swaggerOptions = {
-  definition: {
-    openapi: '3.0.0',
-    info: {
-      title: 'AnimAll API',
-      version: packageJson.version,
-    },
-    servers: [{ url: `http://localhost:${config.port}` }],
-  },
-  apis: ['**/*.yaml'],
+  jwtSecret: process.env.JWT_SECRET
 };
 
 export default config;

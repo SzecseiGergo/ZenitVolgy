@@ -1,0 +1,81 @@
+import BookingService from './booking-service.js';
+import HttpError from '../utils/HttpError.js';
+
+class BookingController {
+  // reservation creation (by front-end)
+  static async post(req, res, next) {
+    try {
+      const booking = await BookingService.addBooking(req.body);
+      res.status(200).json(booking);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // only dates for frontend
+  static async getDates(req, res, next) {
+    try {
+      const dates = await BookingService.getBookingDates();
+      res.status(200).json(dates);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // all bookings (after auth)
+  static async getAll(req, res, next) {
+    try {
+      const bookings = await BookingService.getAllBookings();
+      res.status(200).json(bookings);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // reservation update
+  static async update(req, res, next) {
+    try {
+      const bookingId = req.params.bookingId;
+      const updatedBooking = await BookingService.updateBooking(bookingId, req.body);
+      res.status(200).json(updatedBooking);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // delete one booking
+  static async deleteOne(req, res, next) {
+    try {
+      const bookingId = req.params.bookingId;
+      const isDeleted = await BookingService.deleteBooking(bookingId);
+      const message = isDeleted ? 'Deleted successfully' : 'Already deleted or not found';
+      res.status(200).json({ message });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // delete all bookings
+  static async deleteAll(req, res, next) {
+    try {
+      const deletedCount = await BookingService.deleteAllBookings();
+      res.status(200).json({ message: `Deleted ${deletedCount} bookings.` });
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  //delete old bookings (depends on dateStart in body)
+  static async deleteOld(req, res, next) {
+    try {
+      const { cutoffDate } = req.body;
+      if (!cutoffDate) throw new HttpError('cutoffDate is required', 400);
+      const deletedCount = await BookingService.deleteOldBookings(cutoffDate);
+      res.status(200).json({ message: `Deleted ${deletedCount} old bookings.` });
+    } catch (err) {
+      next(err);
+    }
+  }
+}
+
+export default BookingController;

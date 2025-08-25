@@ -1,7 +1,7 @@
 import validator from 'validator';
 import jwt from 'jsonwebtoken';
-import UserSchema from '../../user/user-model';
-import config from '../../config';
+import UserSchema from '../../user/user-model.js';
+import config from '../../config.js';
 
 export const loginService = {
   async getUserByEmail(email) {

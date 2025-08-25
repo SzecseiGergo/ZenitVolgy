@@ -1,24 +1,24 @@
 import jwt from 'jsonwebtoken';
-import config from '../config';
+import config from '../config.js';
+import HttpError from '../utils/HttpError.js';
 
-export default (req, res, next) => {
-  const token = req.headers.authorization;
-  if (!token) {
-    const err = new Error('Missing token');
-    err.status = 401;
-    next(err);
-  } else {
-    const tokenBody = token.slice(7);
-    jwt.verify(tokenBody, config.jwtSecret, (err, decoded) => {
-      if (err) {
-        const error = err;
-        error.status = 401;
-        error.message = 'Invalid token';
-        next(error);
-      } else {
-        req.user = { ...decoded };
-        next();
-      }
-    });
+const authMiddleware = async (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (!authHeader) throw new HttpError('Missing token', 401);
+
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader;
+    const decoded = jwt.verify(token, config.jwtSecret);
+
+    req.user = { ...decoded };
+    next();
+  } catch (err) {
+    if (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError') {
+      next(new HttpError('Invalid or expired token', 401));
+    } else {
+      next(err);
+    }
   }
 };
+
+export default authMiddleware;

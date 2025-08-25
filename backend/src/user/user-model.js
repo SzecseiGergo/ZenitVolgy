@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
-import isEmail from 'validator/lib/isEmail';
-import isStrongPassword from 'validator/lib/isStrongPassword';
+import isEmail from 'validator/lib/isEmail.js';
+import isStrongPassword from 'validator/lib/isStrongPassword.js';
 import bcrypt from 'bcrypt';
 
 const { Schema } = mongoose;

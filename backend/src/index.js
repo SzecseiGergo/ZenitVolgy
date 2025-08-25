@@ -1,16 +1,20 @@
 import mongoose from 'mongoose';
-import logger from './logger';
-import app from './app';
-import config from './config';
+import logger from './logger.js';
+import app from './app.js';
+import config from './config.js';
 
-const PORT = config.port || 8080;
-const URI = config.db.uri || 'mongodb://localhost:27017';
+const { port, db } = config;
 
-mongoose.connect(URI, (err) => {
-  if (err) logger.error(err.message);
-  logger.info('Successfully connected to MongoDB');
-});
+// Connecting to MongoDB
 
-app.listen(PORT, () => {
-  logger.info(`App is listening on ${PORT}`);
+mongoose.connect(db.uri)
+  .then(() => logger.info('✅ Successfully connected to MongoDB'))
+  .catch(err => {
+    logger.error('❌ MongoDB connection error:', err.message);
+    process.exit(1); // Exot from server if cannot connect to database  
+   });
+
+// starting the server
+app.listen(port, () => {
+  logger.info(`🚀 App is listening on port ${port}`);
 });

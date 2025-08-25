@@ -1,4 +1,4 @@
-import { loginService } from './login-service';
+import { loginService } from './login-service.js';
 
 export const loginController = {
   async post(req, res, next) {

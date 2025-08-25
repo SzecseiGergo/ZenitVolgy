@@ -1,4 +1,4 @@
-import RegisterService from './register-service';
+import RegisterService from './register-service.js';
 
 export default class RegisterController {
   static async create(req, res, next) {

@@ -1,5 +1,5 @@
-import UserSchema from './user-model';
-import HttpError from '../utils/HttpError';
+import UserSchema from './user-model.js';
+import HttpError from '../utils/HttpError.js';
 
 const userService = {
 

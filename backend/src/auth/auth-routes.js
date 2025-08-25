@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
-import RegisterController from './register/register-controller';
-import { loginController } from './login/login-controller';
+import RegisterController from './register/register-controller.js';
+import { loginController } from './login/login-controller.js';
 
 const router = express.Router();
 
